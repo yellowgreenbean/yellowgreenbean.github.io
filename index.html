@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김연두 | AI 애플리케이션 개발 포트폴리오</title>
+<meta name="description" content="LLM에게 맡길 일과 코드가 책임질 일을 나눠 만드는 개발자 김연두의 포트폴리오. 은행 상담 챗봇, 밈 매칭 에이전트, 게임 NPC, 웹 서비스.">
+<meta name="theme-color" content="#cfe34a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yellowgreenbean.github.io/">
+<meta property="og:title" content="김연두 | AI 애플리케이션 개발 포트폴리오">
+<meta property="og:description" content="LLM에게 맡길 일과 코드가 책임질 일을 나눠 만듭니다.">
+<meta property="og:image" content="https://yellowgreenbean.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233c6112'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23cfe34a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+html, body { background: #fff; }
+:root {
+  --bean: #cfe34a;
+  --bean-soft: #f1f6d3;
+  --pod: #3c6112;
+  --ink: #17210b;
+  --muted: #55604a;
+  --line: #dde3d3;
+  --wrap: 1160px;
+  --pad: clamp(20px, 5vw, 48px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; color-scheme: light; }
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink); font-size: 17px; line-height: 1.7;
+  word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--pod); outline-offset: 4px; border-radius: 4px; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: calc(var(--wrap) + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); }
+h1, h2, h3 { line-height: 1.22; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 800; }
+section { padding-block: clamp(72px, 10vw, 128px); }
+
+/* 첫 화면 */
+.hero { background: var(--bean); overflow: hidden; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+nav b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+nav ul { display: flex; gap: clamp(16px, 3vw, 32px); list-style: none; padding: 0; font-size: 15px; font-weight: 600; }
+nav a { text-decoration: none; display: inline-block; padding-block: 8px; }
+nav a:hover { text-decoration: underline; }
+h1 { font-size: clamp(37px, 7vw, 86px); font-weight: 850; letter-spacing: -.035em; line-height: 1.14; margin-top: clamp(32px, 5vw, 64px); }
+.lede { max-width: 590px; margin-top: 24px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); transition: background .2s, color .2s; }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.solid:hover { background: var(--pod); }
+.btn:not(.solid):hover { background: var(--ink); color: #fff; }
+
+.pod { display: block; width: min(1240px, 100%); margin: 12px auto 0; padding: 0 12px 36px; overflow: visible; }
+.pod a { text-decoration: none; outline: none; }
+.bean-body { fill: #dff05c; stroke: var(--pod); stroke-width: 0; transition: stroke-width .2s; }
+.bean-in { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.pod a:hover .bean-in, .pod a:focus-visible .bean-in { transform: translateY(-24px); }
+.pod a:focus-visible .bean-body { stroke-width: 7; }
+.pod text { fill: var(--ink); text-anchor: middle; font-weight: 800; letter-spacing: -.03em; }
+.pod .n { font-size: 40px; }
+.pod .t { font-size: 20px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .bean { animation: pop .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: calc(.15s + var(--i) * .09s); transform-box: fill-box; transform-origin: 50% 80%; }
+  @keyframes pop { from { transform: translateY(60px) scale(.5); } }
+}
+
+/* 역할 나누기 표 */
+.split-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 48px; }
+.split-head p { color: var(--muted); max-width: 520px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 22px 24px 22px 0; border-top: 1px solid var(--line); }
+thead th { border-top: 0; padding-block: 0 14px; font-size: 15px; font-weight: 600; color: var(--muted); }
+tbody th { width: 27%; font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
+tbody th a { text-decoration: none; }
+tbody th a:hover { text-decoration: underline; }
+tbody th span { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 12px; border-radius: 50%; background: var(--bean); font-size: 15px; font-weight: 800; }
+td { width: 36.5%; }
+td.code { background: var(--bean-soft); padding-left: 24px; font-weight: 600; }
+thead .code { padding-left: 24px; }
+
+/* 인턴 */
+.intern { background: var(--ink); color: #fff; }
+.intern h2 { color: var(--bean); }
+.intern .meta, .intern .stack { color: #b9c4a8; }
+.intern .cols p { color: #dde4d2; }
+.intern .stack { border-color: #3a472b; }
+.residual { display: grid; grid-template-columns: auto 1fr; gap: 28px 64px; align-items: center; margin-top: 44px; padding: clamp(24px, 3.4vw, 40px); border-radius: 24px; background: #26331a; }
+.residual dl { display: flex; gap: clamp(28px, 4vw, 56px); }
+.residual dt { font-size: 15px; color: #b9c4a8; }
+.residual dd { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; }
+.residual .after dd { color: var(--bean); }
+.residual b { display: block; font-size: 19px; margin-bottom: 6px; }
+.after-duo { margin-top: 24px; }
+
+/* 프로젝트 */
+.projects { background: var(--bean-soft); }
+.projects > .wrap > h2 { margin-bottom: 40px; }
+article { background: #fff; border-radius: 28px; padding: clamp(26px, 4.4vw, 60px); margin-bottom: 24px; }
+article h3 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; }
+.meta { color: var(--muted); font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { font-size: 19px; margin-top: 14px; max-width: 700px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; margin-top: 36px; }
+.cols h4, .side h4 { font-size: 17px; font-weight: 750; margin-bottom: 8px; }
+.cols p { color: #333d28; }
+.cols p + h4 { margin-top: 26px; }
+.stack { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
+.stack a { color: var(--pod); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+.flow { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.flow li { background: var(--bean-soft); border-radius: 16px; padding: 18px 20px; font-size: 15px; line-height: 1.55; }
+.flow li.stop { background: var(--ink); color: #fff; }
+.flow b { display: block; font-size: 17px; margin-bottom: 4px; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 20px 56px; margin-top: 36px; }
+.facts dt { font-size: 15px; color: var(--muted); }
+.facts div { display: flex; flex-direction: column-reverse; }
+.facts dd { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; }
+
+.scene { position: relative; height: 250px; margin-top: 36px; border-radius: 20px; background: #26302c; overflow: hidden; }
+.scene::before { content: ""; position: absolute; inset: auto 0 0; height: 104px; background: #39463f; border-top: 6px solid #1b2320; }
+.sprite { position: absolute; bottom: 18px; width: 192px; height: 192px; background-size: 1536px 192px; image-rendering: pixelated; }
+.nurse { left: 44%; background-image: url(assets/nurse-walk.png); }
+.zombie { left: 10%; background-image: url(assets/zombie-walk.png); }
+.scene pre { position: absolute; top: 24px; right: 24px; background: #fff; color: var(--ink); border-radius: 14px; padding: 14px 18px; font: 500 14px/1.6 Consolas, "Pretendard Variable", monospace; }
+@media (prefers-reduced-motion: no-preference) {
+  .nurse { animation: walk .8s steps(8) infinite; }
+  .zombie { animation: walk 1.2s steps(8) infinite; }
+  @keyframes walk { to { background-position-x: -1536px; } }
+}
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.duo article { margin: 0; display: flex; flex-direction: column; padding: clamp(26px, 3.4vw, 44px); }
+.duo .shot { margin-top: 28px; padding: 28px; border-radius: 18px; background: #dbe7f0; }
+.duo .shot img { height: 440px; width: auto; margin-inline: auto; border-radius: 14px; }
+.duo .shot.photo { background: #ead9cc; }
+.duo .body { margin-top: 24px; color: #333d28; flex: 1; }
+
+.small { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+.small h3 { grid-column: 1 / -1; font-size: 26px; font-weight: 800; }
+.small h4 { font-size: 19px; font-weight: 750; }
+.small p { margin-top: 6px; color: #333d28; }
+.small a { color: var(--pod); font-weight: 700; }
+
+/* 소개 */
+.about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px 80px; }
+.about .story p { margin-top: 20px; }
+.about .story p:first-of-type { margin-top: 28px; font-size: 21px; font-weight: 600; line-height: 1.6; }
+.side dl { display: grid; gap: 22px; }
+.side dt { font-weight: 750; }
+.side dd { color: var(--muted); }
+
+footer { background: var(--ink); color: #fff; padding-block: clamp(64px, 8vw, 104px); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
+footer h2 { color: var(--bean); }
+footer p { margin-top: 12px; color: #c6cfb8; }
+footer .btn { border-color: var(--bean); background: var(--bean); color: var(--ink); }
+footer .btn:not(.solid):hover { background: #fff; color: var(--ink); border-color: #fff; }
+footer .actions { margin: 0; }
+footer .btn.line { background: transparent; color: var(--bean); }
+footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .split-head, .cols, .duo, .small, .about, .residual { grid-template-columns: 1fr; }
+  .split-head { margin-bottom: 32px; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .cols { gap: 26px; }
+  .pod .t { display: none; }
+  .pod .n { font-size: 74px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, tbody th, td { display: block; width: auto; }
+  tr { padding-block: 22px; border-top: 1px solid var(--line); }
+  tbody th, td { border: 0; padding: 0; }
+  td { margin-top: 12px; }
+  td.code { padding: 12px 16px; border-radius: 12px; }
+  td::before { content: attr(data-label); display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+}
+@media (max-width: 560px) {
+  .flow { grid-template-columns: 1fr; }
+  .facts { gap: 16px 28px; }
+  article { border-radius: 22px; }
+  .scene { height: 330px; }
+  .scene pre { left: 12px; right: 12px; top: 12px; padding: 12px 14px; font-size: 12px; }
+  .nurse { left: 42%; }
+  .zombie { left: -6%; }
+  .duo .shot { padding: 20px; }
+  .duo .shot img { height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bean-in, .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="주요 메뉴">
+      <b>김연두</b>
+      <ul>
+        <li><a href="#intern">인턴</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="https://github.com/yellowgreenbean">GitHub</a></li>
+      </ul>
+    </nav>
+    <h1>LLM에게 맡길 일과<br>코드가 책임질 일을<br>나눠 만듭니다</h1>
+    <p class="lede">AI 애플리케이션을 만드는 김연두입니다. 은행 상담 챗봇부터 게임 NPC까지, 모델이 틀려도 서비스는 틀리지 않게 설계하는 데 관심이 많습니다.</p>
+    <div class="actions">
+      <a class="btn solid" href="#projects">프로젝트 보기</a>
+      <a class="btn" href="https://github.com/yellowgreenbean">GitHub</a>
+    </div>
+  </div>
+
+  <svg class="pod" viewBox="0 0 1200 372" role="group" aria-label="콩깍지 속 다섯 개의 콩. 콩마다 프로젝트로 연결됩니다.">
+    <path d="M78 150C38 142 22 112 4 98" fill="none" stroke="#3c6112" stroke-width="13" stroke-linecap="round"/>
+    <path d="M52 158C190 18 1010 18 1172 134C1186 140 1190 150 1178 158C1030 372 190 372 52 158Z" fill="#3c6112"/>
+    <path d="M96 160C230 54 980 54 1130 154C1000 318 220 318 96 160Z" fill="#2b480b"/>
+    <g class="bean" style="--i:0"><a href="#bank" aria-label="1. 은행 상담 챗봇"><g class="bean-in"><circle class="bean-body" cx="250" cy="160" r="74"/><ellipse cx="222" cy="118" rx="20" ry="11" fill="#f3fab0" transform="rotate(-28 222 118)"/><text class="n" x="250" y="160">1</text><text class="t" x="250" y="188">은행 챗봇</text></g></a></g>
+    <g class="bean" style="--i:1"><a href="#meme" aria-label="2. 밈 매칭 에이전트"><g class="bean-in"><circle class="bean-body" cx="418" cy="176" r="86"/><ellipse cx="390" cy="128" rx="23" ry="12" fill="#f3fab0" transform="rotate(-28 390 128)"/><text class="n" x="418" y="184">2</text><text class="t" x="418" y="212">밈 매칭</text></g></a></g>
+    <g class="bean" style="--i:2"><a href="#game" aria-label="3. 좀비 게임 NPC"><g class="bean-in"><circle class="bean-body" cx="604" cy="178" r="92"/><ellipse cx="574" cy="126" rx="24" ry="13" fill="#f3fab0" transform="rotate(-28 574 126)"/><text class="n" x="604" y="186">3</text><text class="t" x="604" y="214">게임 NPC</text></g></a></g>
+    <g class="bean" style="--i:3"><a href="#today" aria-label="4. 오늘의 하루"><g class="bean-in"><circle class="bean-body" cx="790" cy="176" r="86"/><ellipse cx="762" cy="128" rx="23" ry="12" fill="#f3fab0" transform="rotate(-28 762 128)"/><text class="n" x="790" y="184">4</text><text class="t" x="790" y="212">오늘의 하루</text></g></a></g>
+    <g class="bean" style="--i:4"><a href="#lunch" aria-label="5. 민주주의 정식"><g class="bean-in"><circle class="bean-body" cx="958" cy="160" r="74"/><ellipse cx="930" cy="118" rx="20" ry="11" fill="#f3fab0" transform="rotate(-28 930 118)"/><text class="n" x="958" y="160">5</text><text class="t" x="958" y="188">점심 투표</text></g></a></g>
+    <path d="M52 158C240 268 990 268 1178 158C1030 372 190 372 52 158Z" fill="#6f9a22" pointer-events="none"/>
+    <path d="M262 268C430 316 800 316 968 268" fill="none" stroke="#8dba35" stroke-width="7" stroke-linecap="round" pointer-events="none"/>
+  </svg>
+</header>
+
+<main>
+<section aria-labelledby="split-title">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 id="split-title">다섯 프로젝트,<br>같은 질문</h2>
+      <p>LLM은 말을 이해하고 고르는 일을 잘합니다. 계산과 권한 확인은 자주 틀립니다. 그래서 만들 때마다 어디까지 맡길지부터 정했습니다.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">프로젝트</th><th scope="col">LLM이 하는 일</th><th scope="col" class="code">코드가 책임지는 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#bank"><span>1</span>은행 상담 챗봇</a></th><td data-label="LLM이 하는 일">질문을 이해하고 어떤 조회 기능을 쓸지 고릅니다.</td><td class="code" data-label="코드가 책임지는 일">로그인한 본인인지, 금액과 기간이 맞는지 검사하고 가입 전에 다시 묻습니다.</td></tr>
+        <tr><th scope="row"><a href="#meme"><span>2</span>밈 매칭 에이전트</a></th><td data-label="LLM이 하는 일">1차 모델의 답을 모르는 채로 댓글 감정을 다시 판정합니다.</td><td class="code" data-label="코드가 책임지는 일">두 판정이 다르거나 확신이 낮은 댓글만 골라 사람에게 넘깁니다.</td></tr>
+        <tr><th scope="row"><a href="#game"><span>3</span>좀비 게임 NPC</a></th><td data-label="LLM이 하는 일">대사와 신뢰도 변화, 다음 행동 하나를 고릅니다.</td><td class="code" data-label="코드가 책임지는 일">이동과 추격을 처리하고, 모르는 명령이 오면 거절로 바꿉니다.</td></tr>
+        <tr><th scope="row"><a href="#today"><span>4</span>오늘의 하루</a></th><td data-label="LLM이 하는 일">목표와 남은 시간을 듣고 날짜별 공부 계획을 짭니다.</td><td class="code" data-label="코드가 책임지는 일">응답 형식을 고정하고 날짜가 잘못된 계획을 걸러냅니다.</td></tr>
+        <tr><th scope="row"><a href="#lunch"><span>5</span>민주주의 정식</a></th><td data-label="LLM이 하는 일">오늘 기분에 맞는 점심을 추천합니다.</td><td class="code" data-label="코드가 책임지는 일">카카오맵에서 찾은 식당만 등록할 수 있게 합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="intern" id="intern" aria-labelledby="intern-title">
+  <div class="wrap">
+    <p class="meta">인턴 · 에너지 데이터 기업 · 2025년 9월 ~ 12월</p>
+    <h2 id="intern-title">빗나가던 예측의 오차를<br>85% 줄였습니다</h2>
+    <p class="sum">건물과 시설의 전력, 가스, 열, 수도 사용량 약 12만 건으로 다음 12개월 사용량을 예측하는 딥러닝 모델을 만들었습니다.</p>
+
+    <div class="residual">
+      <dl>
+        <div><dt>처음 모델의 RMSE</dt><dd>1.08</dd></div>
+        <div class="after"><dt>구조를 바꾼 뒤</dt><dd>0.159</dd></div>
+      </dl>
+      <p><b>올해 1월 예측 = 작년 1월 사용량 + 모델이 예측한 변화량</b>사용량을 통째로 맞히는 대신, 작년 같은 달과 얼마나 달라지는지만 학습하게 했습니다.</p>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h4>배운 방법이 통하지 않은 이유</h4>
+        <p>학습은 잘됐는데 테스트에서 크게 빗나갔습니다. 시설마다 사용량이 천 단위부터 천만 단위까지 달랐고, 해마다 반복되는 패턴을 모델이 쓰지 못하고 있었습니다. 그래서 작년 값을 출발점으로 삼는 잔차 학습 구조로 바꿨습니다.</p>
+      </div>
+      <div>
+        <h4>오차가 큰 곳은 데이터부터 다시 확인</h4>
+        <p>예측이 유독 나쁜 수도 데이터를 따라가 보니, 두 달 치를 합쳐 기록하는 규칙이 어긋난 달이 있었습니다. 집계를 바로잡자 예측이 실제 흐름을 따라갔습니다.</p>
+      </div>
+    </div>
+    <div class="stack"><span>Python, GRU, Sparse MoE, 시계열 전처리</span><span>RMSE는 0~1로 정규화한 테스트 데이터 기준</span></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>프로젝트</h2>
+
+    <article id="bank">
+      <p class="meta">팀 프로젝트 · 백엔드와 챗봇 담당 · 2026년 11월</p>
+      <h3>두린은행 상담 챗봇과 계좌 API</h3>
+      <p class="sum">토스를 참고해 만든 학습용 모의 은행입니다. 약관 질문에 답하고, 내 계좌를 조회하고, 예금 가입 직전까지 안내하는 챗봇을 붙였습니다.</p>
+
+      <ol class="flow" aria-label="챗봇 처리 순서">
+        <li><b>질문 이해</b>Gemini가 필요한 조회 기능을 고릅니다.</li>
+        <li><b>본인 것만 조회</b>회원 번호는 로그인 세션에서만 가져옵니다.</li>
+        <li><b>조건 검사</b>금액, 기간, 출금 계좌를 상품 API가 확인합니다.</li>
+        <li class="stop"><b>멈추고 확인</b>“네”라고 답해야 가입 화면 링크를 줍니다.</li>
+      </ol>
+
+      <div class="cols">
+        <div>
+          <h4>돈이 움직이는 일은 챗봇이 직접 하지 않습니다</h4>
+          <p>송금, 가입, 해지는 본인 확인이 있는 화면에서만 실행됩니다. 로그인하지 않은 손님에게는 회원용 기능이 있다는 사실도 모델에 알려 주지 않습니다.</p>
+          <h4>뜻과 낱말을 함께 찾는 문서 검색</h4>
+          <p>“깨면 손해예요?” 같은 말은 벡터 검색이, “제12조” 같은 말은 BM25가 잘 찾습니다. 두 결과를 순위로 합쳤고, 세 방식을 비교하는 평가 코드도 만들었습니다.</p>
+        </div>
+        <div>
+          <h4>탈퇴할 수 없던 회원 17명</h4>
+          <p>탈퇴 기능을 만들고 보니 개발 DB의 회원 29명 중 17명이 탈퇴할 수 없었습니다. 남은 돈을 옮기거나 적금을 해지할 방법이 아직 없었기 때문입니다. 필요한 정리 기능을 일정보다 앞당겨 만들었습니다.</p>
+          <h4>두 번 눌러도 한 번만 이체</h4>
+          <p>이체 요청마다 고유 키를 받아 중복을 막고, 잔액은 거래 원장을 거쳐야만 바뀌게 했습니다.</p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div><dt>API</dt><dd>86개</dd></div>
+        <div><dt>자동 테스트</dt><dd>263개</dd></div>
+        <div><dt>DB 테이블</dt><dd>61개</dd></div>
+      </dl>
+      <div class="stack"><span>Python, FastAPI, LangGraph, PostgreSQL, pgvector, Gemini, Docker</span><span class="links"><a href="https://github.com/yellowgreenbean/midproject_ai_agent">코드 보기</a></span></div>
+    </article>
+
+    <article id="meme">
+      <p class="meta">팀 프로젝트 · 진행 중 · 2026년 12월부터</p>
+      <h3>밈 매칭 에이전트</h3>
+      <p class="sum">유행하는 짧은 영상을 상황, 감정, 문장 구조로 풀어 저장하고, 브랜드에 어울리는 밈을 찾아 주는 에이전트입니다.</p>
+      <div class="cols">
+        <div>
+          <h4>맡은 일</h4>
+          <p>댓글 감정 분석 파이프라인을 기획하고, 매칭 엔진의 첫 구조를 설계했습니다. 유튜브와 릴스 영상에서 컷, 자막, 음성을 뽑아 밈 데이터를 쌓는 작업도 하고 있습니다.</p>
+        </div>
+        <div>
+          <h4>정답이 없을 때 믿을 만한 라벨 만들기</h4>
+          <p>감정 모델과 Gemini가 서로의 답을 보지 않고 판정합니다. 둘이 엇갈린 댓글에 무작위 5%를 더해 사람이 검수하도록 설계했습니다. 검수할 양을 줄이면서 자동 판정의 오류율도 잴 수 있는 방법입니다.</p>
+        </div>
+      </div>
+      <div class="stack"><span>Python, Gemini, KcELECTRA, Whisper, EasyOCR, MongoDB</span><span>팀 비공개 저장소</span></div>
+    </article>
+
+    <article id="game">
+      <p class="meta">2인 프로젝트 · 진행 중 · 2026년 11월부터</p>
+      <h3>대화로 움직이는 좀비 게임 NPC</h3>
+      <p class="sum">병원에서 가족을 찾아 탈출하는 2D 게임입니다. 유저 이동, 좀비 추격, NPC 행동과 Gemini 연결을 맡고 있습니다.</p>
+      <div class="scene" role="img" aria-label="좀비가 간호사 NPC를 뒤따라 걷는 도트 애니메이션과, NPC가 받는 JSON 응답 예시">
+        <div class="sprite zombie"></div>
+        <div class="sprite nurse"></div>
+<pre>{
+  "대사": "네, 뒤에서 따라갈게요.",
+  "신뢰도_변화": 3,
+  "명령": "follow"
+}</pre>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>AI 응답을 기다리다 물리지 않게</h4>
+          <p>Gemini의 답은 바로 오지 않습니다. 그래서 따라오기와 추격 같은 실시간 움직임은 상태 머신이 처리하고, Gemini는 대화와 결정만 맡습니다.</p>
+        </div>
+        <div>
+          <h4>정해진 명령만 실행</h4>
+          <p>따라가기, 기다리기, 유인, 치료, 거절, 떠나기 중 하나만 받습니다. 목록에 없는 명령은 거절로 처리하고, 신뢰도는 한 번에 10까지만 바뀝니다.</p>
+        </div>
+      </div>
+      <div class="stack"><span>Unity, C#, Gemini</span><span>팀 비공개 저장소</span></div>
+    </article>
+
+    <div class="duo">
+      <article id="today">
+        <p class="meta">개인 프로젝트 · 2026년 8월</p>
+        <h3>오늘의 하루</h3>
+        <p class="sum">할 일과 일기를 적고, AI 공부 선배에게 계획을 물어보는 웹 서비스입니다.</p>
+        <div class="shot"><img src="assets/today.webp" alt="오늘의 하루 첫 화면. 일주일 날짜와 할 일 입력칸, 완료한 할 일 카드가 보인다" width="640" height="1128" loading="lazy"></div>
+        <p class="body">최근 일기와 목표를 함께 읽고 계획을 제안하며, 버튼 한 번으로 할 일에 넣을 수 있습니다. 밀린 할 일을 다시 나누는 모드는 대화 기록을 따로 두어 두 상담이 섞이지 않습니다.</p>
+        <div class="stack"><span>Next.js, Supabase, Gemini</span><span class="links"><a href="https://miniproject3-web.vercel.app">사이트 열기</a><a href="https://github.com/yellowgreenbean/miniproject3_web">코드 보기</a></span></div>
+      </article>
+      <article id="lunch">
+        <p class="meta">개인 프로젝트 · 2026년 8월</p>
+        <h3>민주주의 정식</h3>
+        <p class="sum">회사 점심을 1~3지망 투표로 정하고, 부서별 맛집 순위를 보는 서비스입니다.</p>
+        <div class="shot photo"><img src="assets/lunch.webp" alt="민주주의 정식 첫 화면. 장바구니 사진 아래 회원가입과 로그인 버튼이 보인다" width="500" height="860" loading="lazy"></div>
+        <p class="body">배포한 뒤 가입 메일이 localhost로 연결되는 문제를 찾았습니다. 빌드할 때 값이 고정되는 환경변수가 원인이어서, 서버가 요청마다 읽는 값으로 바꿔 해결했습니다.</p>
+        <div class="stack"><span>Next.js, TypeScript, Supabase, 카카오맵</span><span class="links"><a href="https://plate-poll.vercel.app">사이트 열기</a><a href="https://github.com/yellowgreenbean/plate-poll">코드 보기</a></span></div>
+      </article>
+    </div>
+
+    <article id="vessel" class="after-duo">
+      <p class="meta">공모전 · 2026년 10월부터</p>
+      <h3>어선 사고예방 항적 분석</h3>
+      <p class="sum">어선 위치 기록으로 조업 방식을 구분하고, 평소와 다른 움직임을 찾는 공모전 과제입니다. 데이터 변환과 검증까지 마쳤고 모델링을 준비하고 있습니다.</p>
+      <div class="cols">
+        <div>
+          <h4>5.8GB를 3분 반 만에 변환</h4>
+          <p>여섯 달 치 CSV를 조금씩 읽어 점 단위 표로 바꿨습니다. 행 수와 좌표를 원본과 대조했고, 엑셀 글자 수 제한으로 잘린 행도 찾아 따로 처리했습니다.</p>
+        </div>
+        <div>
+          <h4>모델보다 데이터 구조를 먼저</h4>
+          <p>배 7,372척 모두 여섯 달 동안 조업 방식이 바뀌지 않았습니다. 그래서 기록 한 줄이 아니라 배 한 척을 기준으로 분류하도록 계획했습니다.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>위치 점</dt><dd>1.7억 개</dd></div>
+        <div><dt>항적 기록</dt><dd>388만 행</dd></div>
+      </dl>
+      <div class="stack"><span>Python, PyArrow, NumPy, Shapely</span><span>비공개 저장소</span></div>
+    </article>
+
+    <div class="small">
+      <h3>작게 만든 것들</h3>
+      <div>
+        <h4>사주 풀이 웹</h4>
+        <p>같은 순간을 다른 도시 시각으로 넣으면 결과가 달라졌습니다. LLM이 하던 시차와 서머타임 계산을 파이썬으로 옮기자 결과가 일치했습니다. <a href="https://github.com/yellowgreenbean/portfolio">코드 보기</a></p>
+      </div>
+      <div>
+        <h4>WARRIORS</h4>
+        <p>레인에 전사와 바리케이드를 놓아 좀비를 막는 브라우저 디펜스 게임입니다. 다섯 스테이지를 자바스크립트로 만들었습니다. <a href="https://github.com/yellowgreenbean/warriors">코드 보기</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="story">
+      <h2>막힌 이유를<br>끝까지 찾습니다</h2>
+      <p>인공지능을 전공했고, 인턴으로 예측 모델을 만들었습니다. 지금은 LLM을 실제 서비스와 게임에 붙이는 일을 주로 합니다.</p>
+      <p>기존 방식이 안 될 때는 왜 안 되는지부터 확인하고 구조를 바꿔 봅니다. 인턴 때 오차를 줄인 뒤로 이 과정을 가장 좋아하게 됐습니다.</p>
+      <p>프로젝트가 끝나면 잘된 점과 막힌 점을 글로 남깁니다. 이 페이지에 적은 문제들도 그 기록에서 가져왔습니다.</p>
+    </div>
+    <div class="side">
+      <dl>
+        <div><dt>학력</dt><dd>가톨릭대학교 인공지능학과, 2024.03 ~ 2026.08</dd></div>
+        <div><dt>수상</dt><dd>메타버스 기반 핀테크 해커톤 장려상(NH농협은행장상), 2021. 5인 팀으로 모의투자 서비스를 제안했습니다.</dd></div>
+        <div><dt>AI</dt><dd>LangGraph, RAG(pgvector, BM25), Gemini API, 프롬프트와 응답 형식 설계</dd></div>
+        <div><dt>백엔드</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL, Supabase, Docker</dd></div>
+        <div><dt>프론트엔드</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+        <div><dt>게임</dt><dd>Unity, C#</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>함께 만들어 보고 싶다면</h2>
+      <p>메일로 연락해 주세요. 코드와 작업 기록은 GitHub에 있습니다.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="mailto:yellowgreenkim@daum.net">yellowgreenkim@daum.net</a>
+      <a class="btn line" href="https://github.com/yellowgreenbean">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
