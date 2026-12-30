@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yellowgreenbean.github.io/">
 <meta property="og:title" content="김연두 | AI 애플리케이션 개발 포트폴리오">
-<meta property="og:description" content="LLM에게 맡길 일과 코드가 책임질 일을 나눠 만듭니다.">
+<meta property="og:description" content="AI Agent 설계 개발">
 <meta property="og:image" content="https://yellowgreenbean.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233c6112'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23cfe34a'/%3E%3C/svg%3E">
@@ -244,7 +244,7 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
       <tbody>
         <tr><th scope="row"><a href="#bank"><span>1</span>은행 상담 챗봇</a></th><td data-label="LLM이 하는 일">질문을 이해하고 어떤 조회 기능을 쓸지 고릅니다.</td><td class="code" data-label="코드가 책임지는 일">로그인한 본인인지, 금액과 기간이 맞는지 검사하고 가입 전에 다시 묻습니다.</td></tr>
         <tr><th scope="row"><a href="#meme"><span>2</span>밈 매칭 에이전트</a></th><td data-label="LLM이 하는 일">1차 모델의 답을 모르는 채로 댓글 감정을 다시 판정합니다.</td><td class="code" data-label="코드가 책임지는 일">두 판정이 다르거나 확신이 낮은 댓글만 골라 사람에게 넘깁니다.</td></tr>
-        <tr><th scope="row"><a href="#game"><span>3</span>좀비 게임 NPC</a></th><td data-label="LLM이 하는 일">대사와 신뢰도 변화, 다음 행동 하나를 고릅니다.</td><td class="code" data-label="코드가 책임지는 일">이동과 추격을 처리하고, 모르는 명령이 오면 거절로 바꿉니다.</td></tr>
+        <tr><th scope="row"><a href="#game"><span>3</span>좀비 게임 NPC</a></th><td data-label="LLM이 하는 일">대사와 신뢰도 변화, 다음 행동 하나를 고릅니다.</td><td class="code" data-label="코드가 책임지는 일">이동과 추격을 처리하고 모르는 명령이 오면 거절로 바꿉니다.</td></tr>
         <tr><th scope="row"><a href="#today"><span>4</span>오늘의 하루</a></th><td data-label="LLM이 하는 일">목표와 남은 시간을 듣고 날짜별 공부 계획을 짭니다.</td><td class="code" data-label="코드가 책임지는 일">응답 형식을 고정하고 날짜가 잘못된 계획을 걸러냅니다.</td></tr>
         <tr><th scope="row"><a href="#lunch"><span>5</span>민주주의 정식</a></th><td data-label="LLM이 하는 일">오늘 기분에 맞는 점심을 추천합니다.</td><td class="code" data-label="코드가 책임지는 일">카카오맵에서 찾은 식당만 등록할 수 있게 합니다.</td></tr>
       </tbody>
@@ -273,7 +273,7 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
       </div>
       <div>
         <h4>오차가 큰 곳은 데이터부터 다시 확인</h4>
-        <p>예측이 유독 나쁜 수도 데이터를 따라가 보니, 두 달 치를 합쳐 기록하는 규칙이 어긋난 달이 있었습니다. 집계를 바로잡자 예측이 실제 흐름을 따라갔습니다.</p>
+        <p>예측이 유독 나쁜 수도 데이터를 따라가 보니 두 달 치를 합쳐 기록하는 규칙이 어긋난 달이 있었습니다. 집계를 바로잡자 예측이 실제 흐름을 따라갔습니다.</p>
       </div>
     </div>
     <div class="stack"><span>Python, GRU, Sparse MoE, 시계열 전처리</span><span>RMSE는 0~1로 정규화한 테스트 데이터 기준</span></div>
@@ -301,7 +301,7 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
           <h4>돈이 움직이는 일은 챗봇이 직접 하지 않습니다</h4>
           <p>송금, 가입, 해지는 본인 확인이 있는 화면에서만 실행됩니다. 로그인하지 않은 손님에게는 회원용 기능이 있다는 사실도 모델에 알려 주지 않습니다.</p>
           <h4>뜻과 낱말을 함께 찾는 문서 검색</h4>
-          <p>“깨면 손해예요?” 같은 말은 벡터 검색이, “제12조” 같은 말은 BM25가 잘 찾습니다. 두 결과를 순위로 합쳤고, 세 방식을 비교하는 평가 코드도 만들었습니다.</p>
+          <p>“깨면 손해예요?” 같은 말은 벡터 검색이, “제12조” 같은 말은 BM25가 잘 찾습니다. 두 결과를 순위로 합쳤고 세 방식을 비교하는 평가 코드도 만들었습니다.</p>
         </div>
         <div>
           <h4>탈퇴할 수 없던 회원 17명</h4>
@@ -322,11 +322,11 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
     <article id="meme">
       <p class="meta">팀 프로젝트 · 진행 중 · 2026년 12월부터</p>
       <h3>밈 매칭 에이전트</h3>
-      <p class="sum">유행하는 짧은 영상을 상황, 감정, 문장 구조로 풀어 저장하고, 브랜드에 어울리는 밈을 찾아 주는 에이전트입니다.</p>
+      <p class="sum">유행하는 짧은 영상을 상황, 감정, 문장 구조로 풀어 저장하고 브랜드에 어울리는 밈을 찾아 주는 에이전트입니다.</p>
       <div class="cols">
         <div>
           <h4>맡은 일</h4>
-          <p>댓글 감정 분석 파이프라인을 기획하고, 매칭 엔진의 첫 구조를 설계했습니다. 유튜브와 릴스 영상에서 컷, 자막, 음성을 뽑아 밈 데이터를 쌓는 작업도 하고 있습니다.</p>
+          <p>댓글 감정 분석 파이프라인을 기획하고 매칭 엔진의 첫 구조를 설계했습니다. 유튜브와 릴스 영상에서 컷, 자막, 음성을 뽑아 밈 데이터를 쌓는 작업도 하고 있습니다.</p>
         </div>
         <div>
           <h4>정답이 없을 때 믿을 만한 라벨 만들기</h4>
@@ -368,13 +368,13 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
         <h3>오늘의 하루</h3>
         <p class="sum">할 일과 일기를 적고, AI 공부 선배에게 계획을 물어보는 웹 서비스입니다.</p>
         <div class="shot"><img src="assets/today.webp" alt="오늘의 하루 첫 화면. 일주일 날짜와 할 일 입력칸, 완료한 할 일 카드가 보인다" width="640" height="1128" loading="lazy"></div>
-        <p class="body">최근 일기와 목표를 함께 읽고 계획을 제안하며, 버튼 한 번으로 할 일에 넣을 수 있습니다. 밀린 할 일을 다시 나누는 모드는 대화 기록을 따로 두어 두 상담이 섞이지 않습니다.</p>
+        <p class="body">최근 일기와 목표를 함께 읽고 계획을 제안합니다. 계획은 버튼 한 번으로 할 일에 넣을 수 있습니다. 밀린 할 일을 다시 나누는 모드는 대화 기록을 따로 두어 두 상담이 섞이지 않습니다.</p>
         <div class="stack"><span>Next.js, Supabase, Gemini</span><span class="links"><a href="https://miniproject3-web.vercel.app">사이트 열기</a><a href="https://github.com/yellowgreenbean/miniproject3_web">코드 보기</a></span></div>
       </article>
       <article id="lunch">
         <p class="meta">개인 프로젝트 · 2026년 8월</p>
         <h3>민주주의 정식</h3>
-        <p class="sum">회사 점심을 1~3지망 투표로 정하고, 부서별 맛집 순위를 보는 서비스입니다.</p>
+        <p class="sum">회사 점심을 1~3지망 투표로 정하고 부서별 맛집 순위를 보는 서비스입니다.</p>
         <div class="shot photo"><img src="assets/lunch.webp" alt="민주주의 정식 첫 화면. 장바구니 사진 아래 회원가입과 로그인 버튼이 보인다" width="500" height="860" loading="lazy"></div>
         <p class="body">배포한 뒤 가입 메일이 localhost로 연결되는 문제를 찾았습니다. 빌드할 때 값이 고정되는 환경변수가 원인이어서, 서버가 요청마다 읽는 값으로 바꿔 해결했습니다.</p>
         <div class="stack"><span>Next.js, TypeScript, Supabase, 카카오맵</span><span class="links"><a href="https://plate-poll.vercel.app">사이트 열기</a><a href="https://github.com/yellowgreenbean/plate-poll">코드 보기</a></span></div>
@@ -384,7 +384,7 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
     <article id="vessel" class="after-duo">
       <p class="meta">공모전 · 2026년 10월부터</p>
       <h3>어선 사고예방 항적 분석</h3>
-      <p class="sum">어선 위치 기록으로 조업 방식을 구분하고, 평소와 다른 움직임을 찾는 공모전 과제입니다. 데이터 변환과 검증까지 마쳤고 모델링을 준비하고 있습니다.</p>
+      <p class="sum">어선 위치 기록으로 조업 방식을 구분하고 평소와 다른 움직임을 찾는 공모전 과제입니다. 데이터 변환과 검증까지 마쳤고 모델링을 준비하고 있습니다.</p>
       <div class="cols">
         <div>
           <h4>5.8GB를 3분 반 만에 변환</h4>
@@ -420,7 +420,7 @@ footer :focus-visible, .intern :focus-visible { outline-color: #fff; }
   <div class="wrap about">
     <div class="story">
       <h2>막힌 이유를<br>끝까지 찾습니다</h2>
-      <p>인공지능을 전공했고, 인턴으로 예측 모델을 만들었습니다. 지금은 LLM을 실제 서비스와 게임에 붙이는 일을 주로 합니다.</p>
+      <p>인공지능을 전공했고 인턴으로 예측 모델을 만들었습니다. 지금은 LLM을 실제 서비스와 게임에 붙이는 일을 주로 합니다.</p>
       <p>기존 방식이 안 될 때는 왜 안 되는지부터 확인하고 구조를 바꿔 봅니다. 인턴 때 오차를 줄인 뒤로 이 과정을 가장 좋아하게 됐습니다.</p>
       <p>프로젝트가 끝나면 잘된 점과 막힌 점을 글로 남깁니다. 이 페이지에 적은 문제들도 그 기록에서 가져왔습니다.</p>
     </div>
